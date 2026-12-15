@@ -532,7 +532,7 @@ summary: true
 
 ```yaml
 start: "2025-09"
-end: "present"
+end: "2025-12"
 summary: true
 ```
 
@@ -545,7 +545,6 @@ BoB 14th, COINT [팀 프로젝트]
 - BoB 14th, Digital Forensic Track 내 팀 프로젝트
 - 지원 라우터: Uniswap V2, SushiSwap, ShibaSwap, DeFi Swap V2, Fraxwap, SakeSwap, Whiteswap
 - 스캠: Hard Rug Pull, Slow Rug Pull, Mint-and-Dump, Honeypot
-- 프로젝트 결과: (진행중..)
 
 ### ext4
 

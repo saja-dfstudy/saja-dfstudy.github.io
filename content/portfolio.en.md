@@ -326,12 +326,12 @@ Organization · Team or individual
 
 **Detecting ERC-20 scam tokens in DeFi**
 
-BoB 14 · COINT · Team
+BoB 14 · Digital Forensics Track · Team COINT
 
-- Managed the project, presented findings and analyzed pair event logs to train a detection model.
-- Developing a visualization tool and a model for tokens created via V2 routers.
-- Routers include Uniswap V2, SushiSwap, ShibaSwap, DeFi Swap V2, Fraxwap, SakeSwap and Whiteswap.
-- Studying hard and slow rug pulls, mint-and-dump schemes and honeypots.
+- Managed the project, presented findings and analyzed pair event logs to train a machine learning model.
+- Built a visualization tool and a model to detect scams involving ERC-20 tokens created via V2 routers.
+- Studied hard and slow rug pulls, mint-and-dump schemes and honeypots.
+- Supported Uniswap V2, SushiSwap, ShibaSwap, DeFi Swap V2, Fraxwap, SakeSwap and Whiteswap.
 
 ### ext4
 
