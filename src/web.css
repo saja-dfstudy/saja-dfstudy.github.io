@@ -119,9 +119,15 @@ summary,
   justify-content: space-between;
 }
 .brand {
+  gap: 8px;
+  white-space: nowrap;
   font-weight: 840;
   letter-spacing: -0.045em;
   font-size: 22px;
+}
+.brand img {
+  border-radius: 50%;
+  object-fit: cover;
 }
 nav {
   gap: 20px;
@@ -560,6 +566,10 @@ input {
   }
   .brand {
     font-size: 20px;
+  }
+  .brand img {
+    width: 32px;
+    height: 32px;
   }
   .actions {
     gap: 0;
