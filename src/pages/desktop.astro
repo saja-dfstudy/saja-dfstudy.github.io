@@ -1,0 +1,74 @@
+﻿---
+import { data, icons, localize, webOrder } from '../data.mjs'
+import styles from '../desktop/desktop.css?raw'
+import timelineStyles from '../desktop/timeline.css?raw'
+import setup from '../desktop/setup.js?raw'
+import city from '../desktop/city.js?raw'
+import timeline from '../desktop/timeline.js?raw'
+import workspace from '../desktop/workspace.js?raw'
+
+function records(lang) {
+  const { rows, label, about, skill, publications } = localize(lang)
+  const types = new Map(publications.flatMap((g) => g.items.map((x) => [x.id, g.title])))
+  const entries = webOrder.flatMap((group) =>
+    rows[group].map(({ id, title, sub, start, end, startText, endText, period, webHtml, url }) => ({
+      id,
+      title,
+      sub,
+      start,
+      end,
+      startText,
+      endText,
+      period,
+      body: webHtml,
+      url,
+      group,
+      kind: types.get(id),
+    })),
+  )
+  return { entries, label, name: about.title, interests: skill.webHtml }
+}
+const { alias, email, social } = data.profile
+const archive = {
+  ko: records('ko'),
+  en: records('en'),
+  alias,
+  email,
+  social,
+  icons,
+  tools: data.tools,
+  languages: data.languages,
+}
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
+    />
+    <meta name="robots" content="noindex" />
+    <title>{alias} / Desktop</title>
+    <link rel="icon" href="assets/img/favicon.jpg" />
+    <style is:inline set:html={styles + timelineStyles} />
+  </head>
+  <body>
+    <header></header>
+    <main>
+      <section id="home" aria-label="Desktop"></section>
+      <section id="timeline" hidden></section>
+    </main>
+    <noscript>
+      <a href="index.html">기본 포트폴리오 / Portfolio</a>
+    </noscript>
+    <script
+      is:inline
+      type="application/json"
+      id="archive"
+      set:html={JSON.stringify(archive).replaceAll('<', '\\u003c')}
+    />
+    <script is:inline set:html={[setup, city, timeline, workspace].join('\n;\n')} />
+  </body>
+</html>

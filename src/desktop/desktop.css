@@ -1,0 +1,979 @@
+@font-face {
+  font-family: Pretendard;
+  src: url(assets/font.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: JB;
+  src: url(assets/mono/jetbrains-mono-latin-400-normal.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: JB;
+  src: url(assets/mono/jetbrains-mono-latin-700-normal.woff2);
+  font-weight: 700;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: dark;
+  scroll-padding-top: 20px;
+}
+body {
+  --mono: JB, Pretendard, monospace;
+  --sans: Pretendard, Arial, sans-serif;
+  --line: color-mix(in srgb, var(--ink) 16%, transparent);
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+a,
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+a {
+  text-decoration: none;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button,
+input {
+  background: none;
+  padding: 0;
+  border: 0;
+}
+button {
+  letter-spacing: inherit;
+  text-align: inherit;
+  overflow-wrap: anywhere;
+}
+input {
+  min-width: 0;
+}
+button:hover,
+a:hover,
+summary:hover {
+  color: var(--ac);
+}
+:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+svg {
+  width: 1.12em;
+  height: 1.12em;
+  flex: none;
+  vertical-align: -0.18em;
+  stroke-width: 1.8;
+}
+h1,
+h2,
+h3,
+p,
+pre,
+figure {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+}
+::selection {
+  background: var(--ac);
+  color: var(--bg);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font: 13px/1.6 var(--mono);
+}
+.links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.copy {
+  font: 16px/1.75 var(--sans);
+  letter-spacing: -0.012em;
+}
+.copy ul {
+  padding-left: 1.1em;
+  margin: 0;
+}
+.copy li + li,
+.copy p + p {
+  margin-top: 8px;
+}
+.copy a,
+.source {
+  color: var(--ac);
+  text-decoration: underline;
+}
+.copy strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.source {
+  display: inline-block;
+  margin-top: 12px;
+}
+.wallpaper,
+.scene,
+.wallpaper canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wallpaper {
+  container-type: size;
+  overflow: hidden;
+}
+/* Match the cat on the 384 × 212 canvas, beneath all window controls. */
+#pet-cat {
+  position: absolute;
+  left: 41%;
+  top: 60%;
+  width: 16%;
+  height: 26%;
+  border-radius: 25%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#desks {
+  position: absolute;
+  inset: 0 0 76px;
+}
+.win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #171724fa;
+  border: 1px solid #7870a5;
+  box-shadow: 0 16px 56px #07061d66;
+  max-width: 100%;
+  max-height: 100%;
+  font: 14px/1.55 var(--mono);
+}
+.win[hidden] {
+  display: none;
+}
+
+.win.full {
+  max-height: 100% !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+.handle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #35324e;
+  color: #eeeaff;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  padding: 0 10px 0 16px;
+  min-height: 40px;
+}
+.handle b {
+  font-weight: 500;
+  flex: 1;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.handle button {
+  width: 30px;
+  height: 32px;
+  text-align: center;
+  font-size: 18px;
+}
+.handle svg {
+  color: var(--ac);
+}
+
+.folders {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  padding: 12px 10px;
+}
+.folders button {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 0;
+  border-radius: 6px;
+  font: 13px var(--sans);
+  text-align: center;
+}
+.folders svg {
+  width: 42px;
+  height: 36px;
+  stroke: none;
+}
+.win button:hover,
+.win button[aria-pressed='true'] {
+  background: #393356;
+  color: var(--ac);
+}
+.omnibox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  background: #28263e;
+  color: var(--dim);
+}
+.omnibox input {
+  flex: 1;
+  height: 26px;
+  font-size: 13px;
+}
+#filelist,
+.sheet,
+.aboutme {
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#filelist button {
+  display: flex;
+  width: 100%;
+  padding: 12px 16px;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+}
+#filelist button svg,
+.sheet em {
+  color: var(--ac2);
+  font-style: normal;
+}
+.sheet {
+  padding: 20px 15px;
+  flex: 1;
+}
+.sheet > div {
+  display: grid;
+  grid-template-columns: 3ch 1fr;
+  margin-bottom: 7px;
+}
+
+.sheet .copy {
+  font-size: 15px;
+}
+.vimline {
+  display: flex;
+  align-items: center;
+  background: #343149;
+  gap: 14px;
+  padding-right: 14px;
+  color: #dedaf7;
+  font-size: 12px;
+}
+.vimline span {
+  padding: 3px 12px;
+  background: var(--ac2);
+  color: #141325;
+  font-weight: bold;
+}
+.vimline i {
+  font-style: normal;
+  margin-left: auto;
+}
+.aboutme {
+  padding: 24px;
+}
+.aboutme .links {
+  margin-top: 1em;
+}
+/* Taskbar. The small line indicates an open window, the highlight indicates focus. */
+.dock {
+  position: absolute;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 5px;
+  border: 1px solid #aca2e14d;
+  background: #201f32ed;
+  box-shadow: 0 6px 20px #05041266;
+  border-radius: 16px;
+  white-space: nowrap;
+  font: 600 14px var(--sans);
+}
+.dock button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 44px;
+  min-width: 100px;
+  border-radius: 11px;
+  padding: 0 15px;
+  color: #d8d5ef;
+}
+.dock svg,
+.dock img {
+  width: 21px;
+  height: 21px;
+  color: var(--ac2);
+}
+.dock img {
+  border-radius: 50%;
+}
+.dock [data-win='files'] svg {
+  color: #fbd291;
+}
+.dock [data-win='editor'] svg {
+  color: #bda9ff;
+}
+.dock button:hover {
+  background: #35344f;
+  color: white;
+}
+.dock .running::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 7px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--dim);
+}
+.dock [aria-pressed='true'] {
+  background: #48416b;
+  color: white;
+}
+.dock [aria-pressed='true']::after {
+  background: var(--ac2);
+  width: 23px;
+}
+.dock #restore {
+  margin-left: 10px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--dim);
+  font-weight: 500;
+}
+#restore svg {
+  width: 17px;
+  color: inherit;
+}
+#restore::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  width: 1px;
+  height: 24px;
+  background: var(--line);
+}
+.dock #restore:hover {
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dock button,
+  .dock button::after {
+    transition:
+      background 0.14s,
+      width 0.15s,
+      transform 0.12s;
+  }
+  .dock button:active {
+    transform: translateY(1px);
+  }
+}
+body {
+  --ink: #eeedf9;
+  --ac: #c8afff;
+  --ac2: #83efd0;
+  --panel: #1c1b2d;
+  --bg: #151423;
+  --strip: #302e48;
+  --dim: #b4b1d0;
+  --gutter: clamp(14px, 2.5vw, 36px);
+  --border: 1px solid var(--line);
+  --bar: 48px;
+}
+[hidden] {
+  display: none !important;
+}
+header,
+header nav,
+header button,
+header a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  white-space: nowrap;
+}
+header {
+  height: var(--bar);
+  background: #25233a;
+  gap: 24px;
+  font: 13px var(--mono);
+  padding: 0 2vw;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid #aaa8f126;
+}
+header button,
+header a {
+  min-height: 34px;
+}
+header .brand {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+.brand img,
+.aboutme img {
+  width: 26px;
+  border-radius: 50%;
+}
+header nav a {
+  padding: 0 13px;
+  border-radius: 7px;
+}
+header nav a[aria-current='true'] {
+  background: var(--ac);
+  color: var(--bg);
+  font-weight: 700;
+}
+#clock {
+  margin-left: auto;
+  color: var(--dim);
+  display: flex;
+  gap: 12px;
+  white-space: nowrap;
+}
+#clock > span:last-child {
+  color: var(--ink);
+}
+#language b,
+#exit svg {
+  color: var(--ac2);
+}
+#exit {
+  border-left: var(--border);
+  padding-left: 20px;
+}
+#home {
+  height: calc(100dvh - var(--bar));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.wallpaper canvas {
+  image-rendering: pixelated;
+}
+#desks {
+  isolation: isolate;
+  pointer-events: none;
+}
+#desks .win {
+  pointer-events: auto;
+}
+.win {
+  background: #171724f7;
+  box-shadow: 0 12px 46px #07061d70;
+  container-type: inline-size;
+}
+.win.active {
+  border-color: #b99aec;
+}
+.handle {
+  background: #32304b;
+}
+.active .handle {
+  background: #443a60;
+}
+.handle button {
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+.handle button svg {
+  width: 15px;
+  color: var(--ink);
+}
+.handle:active {
+  cursor: grabbing;
+}
+#w-files {
+  width: 39%;
+  height: 63%;
+  top: 5%;
+  left: 3%;
+}
+#w-editor {
+  width: 41%;
+  height: 61%;
+  left: 56%;
+  top: 35%;
+}
+#w-info {
+  width: min(460px, 90vw);
+  left: calc(50% - min(230px, 45vw));
+  top: 10%;
+  max-height: 100%;
+}
+.folders button {
+  gap: 5px;
+}
+.folders button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px #bcaff042;
+}
+.folders svg {
+  width: 38px;
+  height: 32px;
+}
+.omnibox kbd {
+  border: var(--border);
+  padding: 0 5px;
+  border-radius: 4px;
+  font: 12px var(--mono);
+}
+#count {
+  font-size: 11px;
+}
+#filelist button {
+  font: 500 15px/1.45 var(--sans);
+  border-bottom: 1px solid #ada4ff12;
+  padding-block: 11px;
+}
+#filelist button[aria-pressed='true'] {
+  background: #302c48;
+  border-left: 3px solid var(--ac);
+  padding-left: 13px;
+  color: #ece4ff;
+}
+#filelist button small {
+  display: block;
+  color: var(--dim);
+  margin-top: 5px;
+  font: 12px/1.45 var(--mono);
+}
+#filelist button[aria-pressed='true'] small {
+  color: var(--ac2);
+}
+#filelist p {
+  padding: 22px;
+  color: var(--dim);
+}
+#filelist button:focus-visible,
+.folders button:focus-visible,
+.sheet:focus-visible {
+  outline-offset: -3px;
+}
+.sheet h1 {
+  font: 700 clamp(17px, 1.4vw, 24px)/1.45 var(--mono);
+  color: var(--ac);
+  margin-bottom: 6px;
+}
+.sheet > div > div {
+  min-width: 0;
+}
+.sheet .copy strong {
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+}
+.dates {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  color: var(--ink);
+  font: 14px/1.5 var(--mono);
+}
+.dates > span {
+  white-space: nowrap;
+}
+.dates small,
+.until {
+  color: var(--dim);
+}
+.dates strong {
+  color: var(--ac2);
+}
+.sheet .dates {
+  padding: 4px 0;
+  gap: 6px;
+}
+.sheet .dates small {
+  color: var(--ac2);
+  font-size: 13px;
+}
+.sheet .dates time {
+  font-weight: 700;
+}
+.sheet > div > small {
+  font-size: 13px;
+  color: #a8a3c5;
+}
+.vimline {
+  gap: 5px;
+}
+.vimline button {
+  width: 34px;
+  min-height: 34px;
+  text-align: center;
+}
+.vimline span {
+  padding: 8px 10px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.aboutme {
+  font-family: var(--sans);
+  font-size: 15px;
+}
+.aboutme img {
+  width: 50px;
+  vertical-align: middle;
+  margin-right: 12px;
+}
+.aboutme strong {
+  font: 700 20px var(--mono);
+  color: var(--ac);
+}
+.aboutme p {
+  margin-top: 10px;
+}
+.aboutme h3 {
+  color: var(--ac2);
+  font-size: 16px;
+  margin-top: 22px;
+}
+.aboutme ul {
+  padding-left: 18px;
+}
+@container (max-width:510px) {
+  .folders {
+    gap: 4px;
+    padding: 8px 5px;
+  }
+  .folders button {
+    font-size: 12px;
+  }
+  .folders svg {
+    width: 32px;
+    height: 27px;
+  }
+  .vimline {
+    padding-right: 6px;
+    font-size: 11px;
+  }
+  .vimline i {
+    font-size: 0;
+  }
+  .vimline i:before {
+    content: 'UTF-8';
+    font-size: 11px;
+  }
+  #filelist button {
+    font-size: 14px;
+    gap: 8px;
+  }
+}
+@media (max-height: 715px) and (min-width: 851px) {
+  #w-files {
+    height: 79%;
+    top: 3%;
+  }
+  #w-editor {
+    top: 24%;
+    height: 73%;
+  }
+  .folders {
+    padding: 4px;
+    gap: 2px;
+  }
+  .folders svg {
+    height: 23px;
+  }
+  .folders button {
+    gap: 3px;
+  }
+}
+@media (max-width: 850px), (max-height: 575px) {
+  #desks {
+    inset: 0 0 68px;
+  }
+  #w-files,
+  #w-editor,
+  #w-info {
+    width: 94%;
+    height: 89%;
+    top: 10%;
+    left: 3%;
+    max-height: none;
+  }
+  #w-info {
+    height: auto;
+    max-height: 89%;
+  }
+  .handle {
+    cursor: default;
+    touch-action: auto;
+  }
+  .handle [data-hide] {
+    display: none;
+  }
+  .win {
+    background: #171724f9;
+  }
+  .scene {
+    /* Crop the canvas and the clickable cat together. */
+    width: max(100%, 100cqh * 384 / 212);
+    height: max(100%, 100cqw * 212 / 384);
+    left: 52%;
+    top: 50%;
+    transform: translate(-52%, -50%);
+  }
+  .sheet {
+    padding: 15px 10px;
+  }
+  .dock {
+    width: min(94%, 440px);
+    font-size: 14px;
+    bottom: 7px;
+  }
+  .dock button[data-win] {
+    flex: 1;
+    min-width: 0;
+    padding: 0 5px;
+    gap: 7px;
+  }
+  .dock #restore,
+  .dock .running::after {
+    display: none;
+  }
+
+  header {
+    gap: 12px;
+  }
+  .omnibox input {
+    font-size: 16px;
+  }
+  .omnibox kbd {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  #clock {
+    flex-direction: column;
+    text-align: center;
+    line-height: 1.4;
+    font-size: 11px;
+    gap: 0;
+  }
+}
+@media (max-width: 625px) {
+  body {
+    --bar: 46px;
+  }
+  header {
+    font-size: 12px;
+    gap: 4px;
+    padding: 0 7px;
+  }
+  header nav {
+    gap: 2px;
+  }
+  header nav a {
+    font-size: 12px;
+    padding: 0 7px;
+  }
+  #exit span,
+  .brand img {
+    display: none;
+  }
+  header .brand {
+    font-size: 15px;
+    margin-right: 4px;
+  }
+  #exit {
+    padding: 0 6px;
+    border: none;
+    font-size: 16px;
+  }
+  #language {
+    font-size: 11px;
+    gap: 4px;
+  }
+}
+@media (max-width: 850px) and (min-height: 576px) {
+  #w-editor {
+    height: 78%;
+    top: 20%;
+  }
+  #home:has(.win:not([hidden])) .wallpaper {
+    height: 24%;
+  }
+  .scene {
+    left: 50%;
+    top: 80%;
+    transform: translate(-50%, -80%);
+  }
+}
+@media (max-width: 420px) {
+  .clock-year,
+  .clock-seconds {
+    display: none;
+  }
+  #clock {
+    margin-inline: auto;
+  }
+}
+@media (max-width: 380px) {
+  .brand img {
+    display: block;
+  }
+  header .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  header nav a {
+    padding: 0 5px;
+    font-size: 11px;
+  }
+  .dock button {
+    font-size: 13px;
+  }
+  .dock {
+    gap: 2px;
+  }
+  .dock button[data-win] {
+    gap: 4px;
+  }
+}
+@media (max-height: 575px) {
+  .scene {
+    top: 88%;
+    transform: translate(-52%, -88%);
+  }
+  #w-files,
+  #w-editor,
+  #w-info {
+    top: 1%;
+    height: 98%;
+    max-height: none;
+  }
+  .folders {
+    grid-template-columns: repeat(10, minmax(68px, 1fr));
+    overflow: auto;
+    flex-shrink: 0;
+    padding: 3px;
+  }
+  .folders svg {
+    height: 17px;
+  }
+  .folders button {
+    gap: 2px;
+    font-size: 11px;
+  }
+  .handle {
+    min-height: 32px;
+  }
+  .omnibox {
+    padding-block: 2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .win.active {
+    animation: focusWin 0.16s ease-out;
+  }
+  @keyframes focusWin {
+    from {
+      opacity: 0.87;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Only free-floating windows have resize hit zones. */
+#desks.dragging {
+  user-select: none;
+}
+.grip {
+  position: absolute;
+  touch-action: none;
+  z-index: 1;
+}
+.grip.n,
+.grip.s {
+  left: 14px;
+  right: 14px;
+  height: 5px;
+}
+.grip.e,
+.grip.w {
+  top: 14px;
+  bottom: 14px;
+  width: 5px;
+}
+.grip.ne,
+.grip.nw,
+.grip.se,
+.grip.sw {
+  width: 14px;
+  height: 14px;
+}
+.grip:is(.n, .nw, .ne) {
+  top: 0;
+}
+.grip:is(.s, .sw, .se) {
+  bottom: 0;
+}
+.grip:is(.w, .nw, .sw) {
+  left: 0;
+}
+.grip:is(.e, .ne, .se) {
+  right: 0;
+}
+.grip.se::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, transparent 0 3px, #aea4cebb 3px 4px);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.win.full .grip {
+  display: none;
+}
+@media (max-width: 850px), (max-height: 575px) {
+  .grip {
+    display: none;
+  }
+}

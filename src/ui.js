@@ -83,6 +83,22 @@ if (range) {
     if (location.protocol === 'file:') language.search = '?theme=' + root.dataset.theme
   }
   const dialog = $('dialog')
+  const desktop = $('#desktop-view')
+  const frame = desktop.querySelector('iframe')
+  $('#desktop').onclick = () => {
+    frame.src = 'desktop.html?lang=' + root.lang
+    desktop.showModal()
+  }
+  desktop.onclose = () => {
+    frame.removeAttribute('src')
+    $('#desktop').focus({ preventScroll: true })
+  }
+  window.addEventListener('message', (event) => {
+    if (!desktop.open || event.source !== frame.contentWindow) return
+    // Browsers may report an opaque origin ("null") for a local file.
+    if (location.protocol !== 'file:' && event.origin !== location.origin) return
+    if (event.data === 'desktop:exit') desktop.close()
+  })
   $('#print').onclick = () => dialog.showModal()
   $('#cancel').onclick = () => dialog.close()
   dialog.querySelector('form').onsubmit = (e) => {

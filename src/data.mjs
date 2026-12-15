@@ -76,6 +76,19 @@ const publicationTypes = {
 export const icons = Object.fromEntries(
   [
     'arrow-up-right',
+    'terminal',
+    'folder-open',
+    'file-text',
+    'search',
+    'panels-top-left',
+    'chevron-left',
+    'chevron-right',
+    'list',
+    'chart-gantt',
+    'log-out',
+    'maximize-2',
+    'minimize-2',
+    'minus',
     'sun',
     'moon',
     'printer',
@@ -232,14 +245,20 @@ export function localize(lang) {
       key,
       data[key]
         .filter((x) => md[x.id] && (key !== 'patents' || !isPatentDraft(x, lang)))
-        .map((x) => ({
-          ...x,
-          ...md[x.id],
-          sub: key === 'patents'
-            ? [md[x.id].sub, patentTypes[x.type][lang], x.number].filter(Boolean).join(' · ')
-            : md[x.id].sub,
-          period: date(x.start) + (x.end && x.start !== x.end ? ' – ' + date(x.end) : ''),
-        })),
+        .map((x) => {
+          const startText = date(x.start)
+          const endText = x.end && x.end !== x.start ? date(x.end) : ''
+          return {
+            ...x,
+            ...md[x.id],
+            sub: key === 'patents'
+              ? [md[x.id].sub, patentTypes[x.type][lang], x.number].filter(Boolean).join(' · ')
+              : md[x.id].sub,
+            startText,
+            endText,
+            period: endText ? startText + ' – ' + endText : startText,
+          }
+        }),
     ]),
   )
   return {

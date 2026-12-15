@@ -2,7 +2,7 @@
 
 ### about
 
-**Hyeon Woo Kang**
+**Hyeonwoo Kang**
 
 Seongbuk-gu, Seoul, South Korea
 
@@ -264,7 +264,7 @@ Journal or conference
 
 2026 KDFS Winter Conference
 
-- Eunwoo Kim, Jaegwang Ryu, Jeonggyun Park, Donggyun Cho, **HyeonWoo Kang**, Donghyun Kim, Heejin Koo
+- Eunwoo Kim, Jaegwang Ryu, Jeonggyun Park, Donggyun Cho, **Hyeonwoo Kang**, Donghyun Kim, Heejin Koo
 
 ### KDFS-S-2026
 
@@ -272,7 +272,7 @@ Journal or conference
 
 2026 KDFS Summer Conference
 
-- **HyeonWoo Kang**, Gimin Hur, Jungheum Park
+- **Hyeonwoo Kang**, Gimin Hur, Jungheum Park
 
 ## Patents
 
@@ -282,7 +282,7 @@ Journal or conference
 
 South Korea
 
-- Jungheum Park, Sueun Jung, Seungmin Lee, **HyeonWoo Kang**
+- Jungheum Park, Sueun Jung, Seungmin Lee, **Hyeonwoo Kang**
 
 ## Research Projects
 

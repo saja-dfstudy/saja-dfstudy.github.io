@@ -753,3 +753,87 @@ input {
     padding: 20px;
   }
 }
+/* A miniature of the desktop skyline, with a larger invisible touch target. */
+#desktop {
+  position: relative;
+  width: 44px;
+  background: transparent;
+}
+#desktop .night-key {
+  width: 36px;
+  height: 24px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #c2a4ff80, 0 2px 10px #8448d34d;
+}
+#desktop:is(:hover, :focus-visible) .night-key {
+  box-shadow: 0 0 0 1px #c2a4ff, 0 2px 15px #965aff99;
+  filter: brightness(1.14);
+}
+#desktop::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  padding: 5px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  color: #eee7ff;
+  background: #292145;
+  visibility: hidden;
+}
+#desktop:focus-visible::after {
+  visibility: visible;
+}
+@media (hover: hover) {
+  #desktop:hover::after {
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #desktop .spark {
+    animation: twinkle 3.8s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  #desktop .spark + .spark {
+    animation-delay: -1.9s;
+  }
+  @keyframes twinkle {
+    0%, 38%, 100% { opacity: .55; transform: scale(.8); }
+    58% { opacity: 1; transform: scale(1.18); }
+  }
+  #desktop .night-key {
+    transition: box-shadow .18s, filter .18s;
+  }
+}
+@media (max-width: 420px) {
+  #desktop .night-key { width: 33px; height: 22px; }
+}
+/* The desktop owns its viewport while the original document stays in place. */
+body:has(#desktop-view[open]) { overflow: hidden; }
+#desktop-view {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  background: #171724;
+}
+#desktop-view iframe { display: block; width: 100%; height: 100%; border: none; }
+@media (min-width: 1201px) {
+  .bar { gap: 16px; width: min(1180px, 96%); }
+  nav { gap: 16px; white-space: nowrap; }
+}
+@media (max-width: 390px) {
+  .bar { width: 96%; gap: 3px; }
+  .brand { font-size: 18px; gap: 4px; }
+  .brand img { width: 26px; height: 26px; }
+  .language { gap: 3px; margin-right: 0; }
+  .actions button { width: 11vw; }
+}

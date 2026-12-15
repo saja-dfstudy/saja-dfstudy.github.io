@@ -51,6 +51,31 @@ const navText = {
           <Icon name="menu" />
           <Icon name="x" />
         </button>
+        <button
+          id="desktop"
+          aria-haspopup="dialog"
+          aria-controls="desktop-view"
+          aria-label={tr('해커 데스크톱 열기', 'Open hacker desktop')}
+        >
+          <svg class="night-key" viewBox="0 0 48 32" aria-hidden="true" shape-rendering="crispEdges">
+            <defs>
+              <linearGradient id="dusk" x2="0" y2="1">
+                <stop stop-color="#251d54" />
+                <stop offset=".55" stop-color="#6844b3" />
+                <stop offset="1" stop-color="#e695d0" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#dusk)" d="M0 0h48v32H0z" />
+            <path fill="#382963" d="M0 21h4v3h4v-5h3v6h6v2h14v-4h4v3h6v-8h3v6h4v8H0z" />
+            <path fill="#171533" d="M0 24h3v3h4v-4h5v6h7v-2h4v3h8v-2h5v-6h4v4h4v-5h4v11H0z" />
+            <path fill="#ffcfac" d="M8 25h1v1H8zm2 2h1v1h-1zm27-3h2v1h-2zm8 1h1v2h-1z" />
+            <path fill="#eedbff" d="M4 13h1v1H4zm8-9h1v1h-1zm13 2h1v1h-1zm17 7h1v1h-1z" />
+            <path class="spark" fill="#fff1c3" d="M37 3h1v3h1v1h3v1h-3v1h-1v3h-1V9h-1V8h-3V7h3V6h1z" />
+            <path class="spark" fill="#eadcff" d="M7 5h1v2h2v1H8v2H7V8H5V7h2z" />
+            <path fill="none" stroke="#fff" stroke-width="3" shape-rendering="geometricPrecision" d="m15 9 7 6.5-7 6.5" />
+            <path fill="#8affdf" d="M23 20h10v3H23z" />
+          </svg>
+        </button>
       </div>
     </div>
   </header>
@@ -183,4 +208,7 @@ const navText = {
       <button value="print">{tr('인쇄 / PDF', 'Print / PDF')}</button>
     </div>
   </form>
+</dialog>
+<dialog id="desktop-view" aria-label={tr('해커 데스크톱', 'Hacker desktop')}>
+  <iframe title={tr('해커 데스크톱', 'Hacker desktop')}></iframe>
 </dialog>
