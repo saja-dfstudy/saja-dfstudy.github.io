@@ -3,18 +3,22 @@ import { data } from './data.mjs'
 import Icon from './Icon.astro'
 const { lang, skill } = Astro.props
 const tr = (a, b) => (lang === 'ko' ? a : b)
+const languageLogos = {
+  Python: 'dev_python.png',
+  C: 'dev_c.svg',
+  JavaScript: 'dev_javascript.png',
+}
 ---
 
 <h3>{tr('프로그래밍 언어', 'Programming languages')}</h3>
 <div class="languages">
-  {data.languages.map((name) => (
-    <span>
-      {['Python', 'C', 'JavaScript'].includes(name) && (
-        <img src={'assets/img/dev_' + name.toLowerCase() + (name === 'C' ? '.svg' : '.png')} alt="" />
-      )}
-      {name}
-    </span>
-  ))}
+  {data.languages.map((name) =>
+    languageLogos[name] ? (
+      <img src={'assets/img/' + languageLogos[name]} alt={name} />
+    ) : (
+      <span>{name}</span>
+    )
+  )}
 </div>
 <h3>
   <Icon name="cog" />
