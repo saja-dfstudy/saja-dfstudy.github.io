@@ -270,6 +270,16 @@ Journal or conference
 
 - **HyeonWoo Kang**, Gimin Hur, Jungheum Park
 
+## Patents
+
+### patent-1
+
+**VISUAL RESTORATION DEVICE AND METHOD FOR DAMAGED COMPRESSED IMAGE FILES**
+
+South Korea
+
+- Jungheum Park, Sueun Jung, Seungmin Lee, **HyeonWoo Kang**
+
 ## Research Projects
 
 <!-- Copy the entry below outside this comment. Match the Korean ID.

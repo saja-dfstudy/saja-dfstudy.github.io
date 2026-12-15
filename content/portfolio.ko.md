@@ -441,6 +441,24 @@ summary: true
 
 - **강현우**, 허지민, 박정흠
 
+## 특허
+
+### patent-1
+
+```yaml
+type: application
+start: "2026-09-16"
+number: "10-2026-0177121"
+url: ""
+summary: true
+```
+
+**손상 압축 이미지 파일의 시각적 복원 장치 및 그 방법**
+
+대한민국
+
+- 박정흠, 정수은, 이승민, **강현우**
+
 ## 참여 연구 과제
 
 ### ai-forensic

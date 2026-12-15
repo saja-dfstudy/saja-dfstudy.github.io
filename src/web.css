@@ -146,6 +146,12 @@ html[lang='en'] nav:has(a[href$='#publications']) {
   font-size: 13px;
   gap: 12px;
 }
+@media (min-width: 1201px) {
+  html[lang='en'] nav:has(a[href$='#patents']) {
+    font-size: 13px;
+    gap: 9px;
+  }
+}
 .actions {
   gap: 3px;
 }
@@ -265,8 +271,8 @@ html[lang='en'] nav:has(a[href$='#publications']) {
   flex: 1;
   min-width: 0;
 }
-.publication-group .detail li strong,
-.paper .publications li strong {
+.web :is(#publications, #patents) .detail li strong,
+.paper :is(.publications, .patents) li strong {
   font-weight: inherit;
   text-decoration: underline;
   text-underline-offset: 0.16em;
@@ -307,6 +313,7 @@ summary::-webkit-details-marker {
   align-items: center;
 }
 .web #publications .desc,
+.web #patents .desc,
 .web #research .desc {
   overflow-wrap: anywhere;
 }

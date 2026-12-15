@@ -1,5 +1,5 @@
 ---
-import { data, content, localize } from './data.mjs'
+import { data, content, groups, localize, webOrder } from './data.mjs'
 const { lang } = Astro.props
 const ko = lang === 'ko'
 const { rows, about, skill, label, publications } = localize(lang)
@@ -11,35 +11,13 @@ const columns = {
   certification: ['자격명', '발급 기관'],
   award: ['수상명', '주관 기관'],
   publications: ['논문 및 발표 제목', '학술지·학술대회'],
+  patents: ['발명의 명칭', '구분 및 번호'],
   research: ['연구 과제명', '주관 기관'],
   projects: ['프로젝트', '소속 및 구분'],
   challenges: ['문제명', '대회·플랫폼 및 카테고리'],
 }
-const order = (
-  ko
-    ? [
-        'education',
-        'certification',
-        'training',
-        'activity',
-        'award',
-        'publications',
-        'research',
-        'projects',
-        'challenges',
-      ]
-    : [
-        'education',
-        'publications',
-        'research',
-        'projects',
-        'challenges',
-        'activity',
-        'award',
-        'training',
-        'certification',
-      ]
-).filter((key) => rows[key].length)
+const dateLabels = { award: '수상일', publications: '게재·발표일', patents: '출원·등록일' }
+const order = (ko ? groups : webOrder).filter((key) => rows[key].length)
 ---
 
 <article class={'paper ' + lang}>
@@ -95,7 +73,7 @@ const order = (
             <table class="records">
               <thead>
                 <tr>
-                  <th>{key === 'award' ? '수상일' : key === 'publications' ? '게재·발표일' : '기간'}</th>
+                  <th>{dateLabels[key] ?? '기간'}</th>
                   {columns[key].map((c) => (
                     <th>{c}</th>
                   ))}

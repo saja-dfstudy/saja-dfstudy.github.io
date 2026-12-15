@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
-import { data, groups, localize } from '../src/data.mjs'
+import { data, groups, isPatentDraft, localize, validPeriod } from '../src/data.mjs'
+
+assert.ok(validPeriod('2026-09'))
+assert.ok(validPeriod('2026-09-16'))
+assert.ok(validPeriod('2026-09', '2026-09-16'))
+assert.ok(validPeriod('2026-09-16', '2026-09'))
+assert.ok(validPeriod('2024-02-29', 'present'))
+assert.ok(!validPeriod('2026-02-29'))
+assert.ok(!validPeriod('2026-09-16', '2026-09-15'))
+assert.ok(!validPeriod('2026-09', '2026-13'))
 
 const urls = [data.profile.website, ...Object.values(data.profile.social)]
 for (const url of urls) assert.equal(new URL(url).protocol, 'https:', url)
@@ -16,7 +25,9 @@ for (const lang of ['ko', 'en']) {
     if (lang === 'ko')
       assert.deepEqual(
         ids,
-        data[section].map((entry) => entry.id),
+        data[section]
+          .filter((entry) => section !== 'patents' || !isPatentDraft(entry, lang))
+          .map((entry) => entry.id),
       )
   }
   const file = lang === 'ko' ? 'index.html' : 'en/index.html'

@@ -15,9 +15,22 @@ export const groups = [
   'activity',
   'award',
   'publications',
+  'patents',
   'research',
   'projects',
   'challenges',
+]
+export const webOrder = [
+  'education',
+  'publications',
+  'patents',
+  'research',
+  'projects',
+  'challenges',
+  'activity',
+  'award',
+  'training',
+  'certification',
 ]
 export const labels = {
   ko: [
@@ -27,6 +40,7 @@ export const labels = {
     '활동',
     '수상',
     '논문 및 학술발표',
+    '특허',
     '참여 연구 과제',
     '프로젝트',
     '문제 출제',
@@ -40,6 +54,7 @@ export const labels = {
     'Activities',
     'Honors & Awards',
     'Publications & Presentations',
+    'Patents',
     'Research Projects',
     'Projects',
     'Challenge Authoring',
@@ -47,6 +62,11 @@ export const labels = {
     'Skills & Interests',
   ],
 }
+const patentTypes = {
+  application: { ko: '특허 출원', en: 'Patent Application' },
+  granted: { ko: '등록 특허', en: 'Granted Patent' },
+}
+const patentPlaceholder = { ko: '발명의 명칭', en: 'Title of the invention' }
 const publicationTypes = {
   journal: { ko: '학술지 논문', en: 'Journal Articles' },
   conference: { ko: '학술대회 논문', en: 'Conference Papers' },
@@ -98,23 +118,41 @@ for (const [i, node] of korean.children.entries()) {
   }
   data[section].push({ ...parse(next.value), id })
 }
-for (const key of ['publications', 'research', 'projects', 'challenges']) {
+for (const key of ['publications', 'patents', 'research', 'projects', 'challenges']) {
   data[key].sort((a, b) => String(b.start).localeCompare(String(a.start)))
 }
 const ids = new Set(['about', 'skill'])
+const validMonth = (value) => /^\d{4}-(0[1-9]|1[0-2])$/.test(value)
+function validDate(value) {
+  if (validMonth(value)) return true
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const date = new Date(value)
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
+}
+export function validPeriod(start, end) {
+  if (!validDate(start)) return false
+  if (end == null || end === 'present') return true
+  if (!validDate(end)) return false
+  // Compare only the precision supplied for both dates.
+  const length = Math.min(start.length, end.length)
+  return start.slice(0, length) <= end.slice(0, length)
+}
 for (const key of groups)
   for (const item of data[key]) {
     const { id, start, end } = item
+    if (key === 'patents' && !Object.hasOwn(patentTypes, item.type)) {
+      throw Error(id + ': 특허 type은 application(출원) 또는 granted(등록)로 지정하세요.')
+    }
     if (key === 'publications' && !Object.hasOwn(publicationTypes, item.type)) {
       throw Error(
         id + ': 논문 및 학술발표 type을 지정하세요. ' + Object.keys(publicationTypes).join(', '),
       )
     }
     if (item.url && new URL(item.url).protocol !== 'https:') throw Error('Use an HTTPS URL: ' + id)
-    const valid = (s) => /^\d{4}-(0[1-9]|1[0-2])$/.test(s)
     if (!id || !/^[A-Za-z0-9-]+$/.test(id) || ids.has(id)) throw Error('Invalid or duplicate ID: ' + id)
-    if (!valid(start) || (end != null && end !== 'present' && (!valid(end) || end < start)))
-      throw Error('Invalid dates: ' + id)
+    const emptyPatent = key === 'patents' && start === '' && end == null
+    if (!emptyPatent && !validPeriod(start, end))
+      throw Error(id + ' 날짜를 확인하세요. YYYY-MM 또는 YYYY-MM-DD 형식으로 종료일은 시작일 이후로 적으세요.')
     for (const flag of ['summary', 'highlight'])
       if (flag in item && typeof item[flag] !== 'boolean')
         throw Error(id + ': ' + flag + ' must be boolean')
@@ -173,23 +211,33 @@ function parseContent(lang) {
   return mapped
 }
 export const content = { ko: parseContent('ko'), en: parseContent('en') }
+export function isPatentDraft(entry, lang) {
+  return !entry.start || content[lang][entry.id]?.title === patentPlaceholder[lang]
+}
 export function localize(lang) {
   const md = content[lang]
   const date = (value) => {
     if (value === 'present') return lang === 'ko' ? '현재' : 'Present'
-    if (lang === 'ko') return value.replace('-', '.')
-    return new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' }).format(
-      new Date(value + '-01'),
-    )
+    if (lang === 'ko') return value.replaceAll('-', '.')
+    const monthOnly = validMonth(value)
+    return new Intl.DateTimeFormat('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: monthOnly ? undefined : 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(monthOnly ? value + '-01' : value))
   }
   const rows = Object.fromEntries(
     groups.map((key) => [
       key,
       data[key]
-        .filter((x) => md[x.id])
+        .filter((x) => md[x.id] && (key !== 'patents' || !isPatentDraft(x, lang)))
         .map((x) => ({
           ...x,
           ...md[x.id],
+          sub: key === 'patents'
+            ? [md[x.id].sub, patentTypes[x.type][lang], x.number].filter(Boolean).join(' · ')
+            : md[x.id].sub,
           period: date(x.start) + (x.end && x.start !== x.end ? ' – ' + date(x.end) : ''),
         })),
     ]),

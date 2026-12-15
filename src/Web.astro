@@ -1,5 +1,5 @@
 ---
-import { data, content, localize } from './data.mjs'
+import { data, content, localize, webOrder } from './data.mjs'
 import Icon from './Icon.astro'
 import Project from './Project.astro'
 import Skills from './Skills.astro'
@@ -10,17 +10,7 @@ const ko = lang === 'ko'
 const tr = (a, b) => (ko ? a : b)
 const { rows, label, about, skill, publications } = localize(lang)
 const p = data.profile
-const order = [
-  'education',
-  'publications',
-  'research',
-  'projects',
-  'challenges',
-  'activity',
-  'award',
-  'training',
-  'certification',
-].filter((key) => rows[key].length)
+const order = webOrder.filter((key) => rows[key].length)
 const altLang = ko ? 'en/' : './'
 const navText = {
   publications: tr('논문·발표', 'Publications & Presentations'),

@@ -9,7 +9,7 @@
 1. 국문 예시에서 필요한 `### ID`부터 다음 항목 직전까지 복사해 [portfolio.ko.md](../portfolio.ko.md)의 같은 `##` 제목 아래에 붙입니다. `<!--`와 `-->` 사이에 넣으면 표시되지 않습니다.
 2. ID와 내용을 바꿉니다. 날짜, 유형, 링크, 인쇄 옵션은 국문 항목 안의 YAML 블록에만 적습니다. 날짜가 없는 소개와 관심 분야에는 이 블록이 필요 없습니다.
 3. [portfolio.en.md](../portfolio.en.md)의 해당 섹션에도 영문 예시에서 같은 ID를 복사하고 번역을 채웁니다. 영어 항목이 없으면 국문에만 보입니다. 소개와 관심 분야는 양쪽 모두 필요합니다.
-4. 로컬에서는 `npm run watch`를 실행하고 저장 후 빌드 완료 메시지가 나오면 브라우저를 새로고침합니다. 공개 사이트 갱신 방법은 [README](../../README.md)를 참고하세요.
+4. 로컬에서는 `npm run watch`를 실행하고 저장 후 빌드 완료 메시지가 나오면 브라우저를 새로고침합니다. 변경 사항을 main에 푸시하면 GitHub Actions에서 사이트를 빌드하고 배포합니다.
 
 ## 공통 설정
 
@@ -38,11 +38,12 @@ tools: [AXIOM, EnCase, Autopsy, FTK Imager]
 | 이름 | 입력 방법 |
 | --- | --- |
 | `### ID` | 영문 대소문자, 숫자, 하이픈으로 구성합니다. 국문과 영문의 ID는 대소문자까지 일치해야 합니다. `about`, `skill`은 고정입니다. |
-| `start` | 필수. 시작월·발표월·게재월·취득월을 `"2026-03"`처럼 적습니다. |
-| `end` | 한 달짜리나 단일 일자는 생략합니다. 종료월, 자격 만료월 또는 `"present"`를 입력합니다. |
+| `start` | 필수. 시작일·발표일·게재일·취득일을 `"2026-03-15"`처럼 적습니다. 월까지만 표시하려면 `"2026-03"`으로 적습니다. |
+| `end` | 종료일 또는 자격 만료일을 `"2026-03-31"` 또는 `"2026-03"` 형식으로 적습니다. 진행 중이면 `"present"`, 단일 날짜면 생략합니다. |
 | `summary` | true면 요약본과 전체본, false 또는 생략하면 전체본에만 인쇄됩니다. 웹에는 모두 보입니다. |
 | `url` | 선택. https://로 시작하는 대표 링크 한 개입니다. 추가 링크는 설명의 Markdown 목록에 넣습니다. |
-| `type` | 논문·발표는 아래 네 가지 중 하나가 필수입니다. 수상에서 competition은 메달, 생략하면 트로피입니다. |
+| `type` | 논문·발표는 아래 네 가지 중 하나, 특허는 `application`(출원) 또는 `granted`(등록)를 적습니다. 수상에서 competition은 메달, 생략하면 트로피입니다. |
+| `number` | 특허의 출원번호 또는 등록번호입니다. 따옴표로 감싸고, 공개하지 않을 때는 줄을 생략합니다. |
 | `highlight` | 수상 아이콘 강조 여부입니다. true 또는 false를 사용합니다. |
 
 | 논문·발표 유형 | 분류 | 기준 |
@@ -56,7 +57,9 @@ tools: [AXIOM, EnCase, Autopsy, FTK Imager]
 
 굵은 제목과 그 다음 한 단락은 제목과 부제입니다. 각각 빈 줄을 둡니다. 이후 목록에 세부 내용을 씁니다. 학력의 평점 또는 GPA는 한 줄에 따로 적으면 웹에서 숨겨지고 인쇄물에만 나옵니다. 소개와 관심 분야는 기존 블록을 교체합니다.
 
-논문·발표의 저자 목록에서 본인 이름만 `**홍길동**` 또는 `**Gildong Hong**`처럼 감싸세요. 이 사이트는 해당 목록의 굵은 글씨를 웹과 인쇄본에서 밑줄로 표시합니다.
+특허는 발명의 명칭을 제목으로, 국가를 부제로 적습니다. 출원 중에는 `start`에 출원일을 `"2026-08-15"` 또는 `"2026-08"` 형식으로 적습니다. 등록되면 같은 ID에서 `type`을 `granted`로 바꾸고 등록일과 등록번호로 갱신하세요. 날짜, 구분, 번호, 링크는 국문에서 영문으로 공유됩니다. 웹과 인쇄본 모두 최신순으로 표시됩니다.
+
+논문·발표의 저자 목록과 특허의 발명자 목록에서 본인 이름만 `**홍길동**` 또는 `**Gildong Hong**`처럼 감싸세요. 이 사이트는 해당 목록의 굵은 글씨를 웹과 인쇄본에서 밑줄로 표시합니다.
 
 연구 과제의 부제는 주관 기관명입니다. 제목 아래의 `<!-- 주관 기관명 -->` 또는 `<!-- Lead institution -->` 줄 전체를 실제 기관명으로 교체하세요. 비워 둘 때는 주석 그대로 두세요.
 
@@ -166,6 +169,41 @@ summary: false
 예시 대학원 연구 교류회 · 부산
 
 - **홍길동**, 김연구 · 포스터 P-12
+
+## 특허
+
+### patent-application
+
+```yaml
+type: application
+start: "2026-08-15"
+number: "10-2026-0000000"
+summary: false
+```
+
+**디지털 증거의 처리 이력을 기록하는 방법**
+
+대한민국
+
+- 발명자 · **홍길동**, 김연구
+- 출원인 · 예시대학교 산학협력단
+
+### patent-granted
+
+```yaml
+type: granted
+start: "2026-05-12"
+number: "10-0000000"
+summary: true
+url: https://example.com/patent
+```
+
+**분석 보고서의 변경 이력을 시각화하는 장치**
+
+대한민국
+
+- 발명자 · 김연구, **홍길동**
+- 특허권자 · 예시대학교 산학협력단
 
 ## 참여 연구 과제
 
@@ -391,6 +429,26 @@ Example Spring Symposium · Seoul
 Example Graduate Research Forum · Busan
 
 - **Gildong Hong**, Yeongu Kim · Poster P-12
+
+## Patents
+
+### patent-application
+
+**Method for Recording the Chain of Custody of Digital Evidence**
+
+South Korea
+
+- Inventors · **Gildong Hong**, Yeongu Kim
+- Applicant · Example University Industry-Academic Cooperation Foundation
+
+### patent-granted
+
+**Device for Visualizing the Revision History of Analysis Reports**
+
+South Korea
+
+- Inventors · Yeongu Kim, **Gildong Hong**
+- Patent holder · Example University Industry-Academic Cooperation Foundation
 
 ## Research Projects
 
