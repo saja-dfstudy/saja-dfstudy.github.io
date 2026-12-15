@@ -219,6 +219,21 @@ KISA
 
 ## 활동
 
+### teach-assistant-1
+
+```yaml
+start: "2026-09"
+end: "2026-12"
+summary: false
+```
+
+**고려대학교 역공학 수업 조교**
+
+고려대학교
+
+- 고려대학교 스마트보안학부 역공학 수업 조교
+- Kimsuky(APT43) · Sandworm(APT44) 악성코드 분석 실습 발표
+
 ### alumni
 
 ```yaml

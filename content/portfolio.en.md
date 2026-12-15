@@ -134,6 +134,14 @@ KISA
 
 ## Activities
 
+### teach-assistant-1
+
+**Teaching Assistant, Reverse Engineering**
+
+Division of Smart Security, Korea University
+
+- Presented a hands-on exercise on analyzing malware associated with Kimsuky (APT43) and Sandworm (APT44).
+
 ### alumni
 
 **Executive member, 12th BoB Alumni Association**

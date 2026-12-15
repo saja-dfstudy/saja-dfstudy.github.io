@@ -223,6 +223,21 @@ url: https://example.com/challenge
 
 ## 활동
 
+### example-ta
+
+```yaml
+start: "2026-03"
+end: "2026-06"
+summary: true
+```
+
+**디지털포렌식 개론 수업 조교**
+
+예시대학교 정보보안학과
+
+- 실습 자료 준비 및 수강생 질의응답
+- 과제 채점 및 피드백 제공
+
 ### example-lab
 
 ```yaml
@@ -412,6 +427,15 @@ Example CTF[Track] · Mobile Forensics
 - Topics · Mobile forensics and time zones
 
 ## Activities
+
+### example-ta
+
+**Teaching Assistant, Introduction to Digital Forensics**
+
+Department of Information Security, Example University
+
+- Prepared lab materials and answered students’ questions.
+- Graded assignments and provided feedback.
 
 ### example-lab
 
