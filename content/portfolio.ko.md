@@ -263,9 +263,12 @@ summary: true
 
 HSPACE
 
-- 1회 세미나 발표: Signal 메신저 분석 방법론
+- 제1회 세미나 발표: Signal 메신저 분석 방법론
+- 제2회 세미나 발표: 웹 브라우저 로그인 데이터 복호화 방안
 - DFC 2025 대회 참가 및 장려상 수상
 - KDFS 2025 대회 참가
+- SpaceWar[Earth] 문제 출제
+- 제1회 HDFC 문제 출제
 
 ### assistant
 

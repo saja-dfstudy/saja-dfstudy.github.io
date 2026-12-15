@@ -157,8 +157,12 @@ BoB
 
 HSPACE
 
-- Presented a methodology for analyzing Signal Messenger at the first seminar.
-- Competed in DFC and KDFS 2025 and received an encouragement award at DFC.
+- Presented a method for analyzing Signal Messenger at the first seminar.
+- Presented approaches to decrypting web browser login data at the second seminar.
+- Competed in DFC 2025 and received an Encouragement Award.
+- Competed in KDFS 2025.
+- Authored a challenge for SpaceWar[Earth].
+- Authored a challenge for the inaugural HDFC.
 
 ### assistant
 
