@@ -368,6 +368,16 @@ FNE · Student team
 
 ## Challenge Authoring
 
+### hdfc-2026
+
+**Stupid Mannn**
+
+Hspace Digital Forensic Challenge · IR
+
+- Led the HDFLAB team and designed a digital forensics challenge for an event hosted by HSPACE.
+- Participants had to decrypt critical files on a ransomware victim’s PC and trace the attacker’s cryptocurrency wallet address.
+- The challenge combined ransomware analysis, file decryption, on-chain transaction tracing, wallet app analysis and messenger forensics.
+
 ### spacewar
 
 **Stealth Signal**

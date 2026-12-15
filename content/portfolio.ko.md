@@ -603,6 +603,22 @@ end: "2022-02"
 
 ## 문제 출제
 
+### hdfc-2026
+
+```yaml
+start: "2026-03"
+end: "2026-06"
+summary: false
+```
+
+**Stupid Mannn**
+
+Hspace Digital Forensic Challenge · IR
+
+- HSPACE 주최 · HDFLAB 팀 출제 · 팀 리더 및 문제 제작
+- 랜섬웨어에 감염된 피해자의 PC로부터 중요 파일을 복호화하고, 공격자의 지갑 주소를 추적하는 디지털포렌식 문제
+- 랜섬웨어 분석 및 감염 파일 복호화, 가상화폐 온체인 추적, 가상화폐 지갑 앱 분석, 메신저 포렌식 등의 요소 포함
+
 ### spacewar
 
 ```yaml
