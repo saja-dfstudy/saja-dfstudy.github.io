@@ -132,7 +132,6 @@ h3 {
   margin-top: 12px;
 }
 .wallpaper,
-.scene,
 .wallpaper canvas {
   position: absolute;
   inset: 0;
@@ -142,6 +141,36 @@ h3 {
 .wallpaper {
   container-type: size;
   overflow: hidden;
+  background: #101222;
+}
+/* Keep the sky, rooftop, sprites and their hit areas in one coordinate system. */
+.scene {
+  position: absolute;
+  width: min(100cqw, 100cqh * 384 / 212);
+  aspect-ratio: 384 / 212;
+  left: 50%;
+  top: 80%;
+  transform: translate(-50%, -80%);
+}
+.scene::before,
+.scene::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100cqw;
+  image-rendering: pixelated;
+}
+.scene::before {
+  height: 100%;
+  background: var(--city-edge) center / auto 100% repeat-x;
+}
+.scene::after {
+  bottom: calc(100% - 1px);
+  height: 100cqh;
+  background:
+    var(--night-stars) center bottom / clamp(440px, 100cqw, 1000px) auto,
+    linear-gradient(to top, #191734, #0e1024 60%);
 }
 /* Match the cat on the 384 × 212 canvas, beneath all window controls. */
 #pet-cat {
@@ -744,20 +773,24 @@ button:disabled {
   .handle {
     cursor: default;
     touch-action: auto;
+    gap: 6px;
+    padding: 0 4px 0 12px;
+    min-height: 44px;
   }
-  .handle [data-hide] {
-    display: none;
+  .handle button {
+    flex: 0 0 44px;
+    height: 44px;
+    touch-action: manipulation;
+  }
+  .handle button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .handle button:active {
+    background: var(--strip);
   }
   .win {
     background: #171724f9;
-  }
-  .scene {
-    /* Crop the canvas and the clickable cat together. */
-    width: max(100%, 100cqh * 384 / 212);
-    height: max(100%, 100cqw * 212 / 384);
-    left: 52%;
-    top: 50%;
-    transform: translate(-52%, -50%);
   }
   .sheet {
     padding: 15px 10px;
@@ -836,13 +869,9 @@ button:disabled {
     height: 78%;
     top: 20%;
   }
-  #home:has(.win:not([hidden])) .wallpaper {
-    height: 24%;
-  }
-  .scene {
-    left: 50%;
-    top: 80%;
-    transform: translate(-50%, -80%);
+  /* Move the same scene above the editor without changing its scale. */
+  #home:has(.win:not([hidden])) .scene {
+    top: 19.2%;
   }
 }
 @media (max-width: 420px) {
@@ -878,8 +907,9 @@ button:disabled {
 }
 @media (max-height: 575px) {
   .scene {
-    top: 88%;
-    transform: translate(-52%, -88%);
+    width: min(100cqw, max(1px, 100cqh - 46px) * 384 / 212);
+    top: 45%;
+    transform: translate(-50%, -45%);
   }
   #w-files,
   #w-editor,
@@ -902,7 +932,10 @@ button:disabled {
     font-size: 11px;
   }
   .handle {
-    min-height: 32px;
+    min-height: 38px;
+  }
+  .handle button {
+    height: 38px;
   }
   .omnibox {
     padding-block: 2px;

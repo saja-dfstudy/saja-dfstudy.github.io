@@ -37,26 +37,48 @@ function city(canvas, petButton) {
     speed: 1 + (i % 3),
   }))
   c = skyline.getContext('2d')
-  for (let level = 0; level < 3; level++) {
-    for (let i = 0; i < w;) {
-      const bw = 6 + Math.floor(rand() * 24),
-        z = 92 + level * 29 + rand() * 35 - 42 * Math.pow(Math.abs(i - 214) / 218, 2)
-      const base = ['#634485', '#352d64', '#191c36'][level]
-      rect(i, z, bw, h, base)
-      if (rand() > 0.66) {
-        rect(i + 4, z - 7, 4, 8, base)
-        rect(i + 5, z - 24, 1, 24, base)
-        rect(i + 5, z - 25, 1, 2, '#ffc7b3')
+  const ink = '#101222'
+  function buildings() {
+    for (let level = 0; level < 3; level++) {
+      for (let i = 0; i < w;) {
+        const bw = 6 + Math.floor(rand() * 24),
+          z = 92 + level * 29 + rand() * 35 - 42 * Math.pow(Math.abs(i - 214) / 218, 2)
+        const base = ['#634485', '#352d64', '#191c36'][level]
+        rect(i, z, bw, h, base)
+        if (rand() > 0.66) {
+          rect(i + 4, z - 7, 4, 8, base)
+          rect(i + 5, z - 24, 1, 24, base)
+          rect(i + 5, z - 25, 1, 2, '#ffc7b3')
+        }
+        for (let j = i + 2; j < i + bw - 2; j += 4)
+          for (let y = z + 2; y < h; y += 5)
+            if (rand() > 0.55) rect(j, y, 2, 2, rand() > 0.75 ? '#ffbb89' : '#b283d4')
+        i += bw
       }
-      for (let j = i + 2; j < i + bw - 2; j += 4)
-        for (let y = z + 2; y < h; y += 5)
-          if (rand() > 0.55) rect(j, y, 2, 2, rand() > 0.75 ? '#ffbb89' : '#b283d4')
-      i += bw
+    }
+    rect(0, 183, w, 30, ink)
+    rect(0, 181, w, 2, '#ad7dca')
+  }
+  buildings()
+  // Fill wide screens once, without enlarging the animated canvas or repeating the moon.
+  const edge = layer()
+  c = edge.getContext('2d')
+  c.drawImage(background, 0, 0)
+  buildings()
+  canvas.parentElement.style.setProperty('--city-edge', `url("${edge.toDataURL()}")`)
+  // The sky above the scene on tall screens uses the same low-resolution buffer.
+  c.clearRect(0, 0, w, h)
+  for (let i = 0; i < 184; i++) {
+    const x = rand() * w,
+      y = rand() * h
+    rect(x, y, 1, 1, i % 3 ? '#c4bbff80' : '#e8cfff')
+    if (i % 27 === 0) {
+      rect(x - 1, y, 3, 1, '#eadfff')
+      rect(x, y - 1, 1, 3, '#eadfff')
     }
   }
-  const ink = '#101222'
-  rect(0, 183, w, 30, ink)
-  rect(0, 181, w, 2, '#ad7dca')
+  canvas.parentElement.style.setProperty('--night-stars', `url("${edge.toDataURL()}")`)
+  c = skyline.getContext('2d')
   for (let a of [34, 348]) {
     rect(a, 8, 4, 176, ink)
     rect(a - 10, 24, 23, 3, ink)
@@ -72,7 +94,8 @@ function city(canvas, petButton) {
   function moon(t) {
     const x = 243 + 13 * Math.sin(t / 10500)
     const y = 43 + 5 * Math.cos(t / 8800)
-    const glow = c.createRadialGradient(x, y, 27, x, y, 65)
+    // Fade out before reaching the top edge where the extra sky begins.
+    const glow = c.createRadialGradient(x, y, 27, x, y + 22, 59)
     glow.addColorStop(0, '#ffdf99')
     glow.addColorStop(1, '#ffb2cc00')
     c.globalAlpha = 0.26 + 0.09 * Math.sin(t / 1600)
@@ -156,8 +179,8 @@ function city(canvas, petButton) {
     const scene = canvas.getBoundingClientRect()
     const toPixel = (x) => ((x - scene.left) * w) / scene.width
     const eyeLine = scene.top + (146 / h) * scene.height
-    let min = toPixel(0) + 39
-    let max = toPixel(home.clientWidth) - 39
+    let min = Math.max(0, toPixel(0)) + 39
+    let max = Math.min(w, toPixel(home.clientWidth)) - 39
     for (const win of home.querySelectorAll('.win:not([hidden])')) {
       const box = win.getBoundingClientRect()
       if (box.bottom < eyeLine || box.top > eyeLine) continue
@@ -173,7 +196,9 @@ function city(canvas, petButton) {
       performance.now(),
     )
   }
-  canvas.onclick = (e) => walkTo(e.clientX)
+  canvas.closest('.wallpaper').onclick = (e) => {
+    if (!petButton.contains(e.target)) walkTo(e.clientX)
+  }
   petButton.onkeydown = (e) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
     e.stopPropagation()

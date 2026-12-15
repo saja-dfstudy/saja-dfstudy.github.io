@@ -47,15 +47,11 @@ const navText = {
         <button id="print" aria-label={tr('이력서 출력', 'Print résumé')}>
           <Icon name="printer" />
         </button>
-        <button id="menu" aria-controls="links" aria-expanded="false" aria-label={tr('메뉴', 'Menu')}>
-          <Icon name="menu" />
-          <Icon name="x" />
-        </button>
         <button
           id="desktop"
           aria-haspopup="dialog"
           aria-controls="desktop-view"
-          aria-label={tr('해커 데스크톱 열기', 'Open hacker desktop')}
+          aria-label={tr('Pixel Desktop 열기', 'Open Pixel Desktop')}
         >
           <svg class="night-key" viewBox="0 0 48 32" aria-hidden="true" shape-rendering="crispEdges">
             <defs>
@@ -75,6 +71,10 @@ const navText = {
             <path fill="none" stroke="#fff" stroke-width="3" shape-rendering="geometricPrecision" d="m15 9 7 6.5-7 6.5" />
             <path fill="#8affdf" d="M23 20h10v3H23z" />
           </svg>
+        </button>
+        <button id="menu" aria-controls="links" aria-expanded="false" aria-label={tr('메뉴', 'Menu')}>
+          <Icon name="menu" />
+          <Icon name="x" />
         </button>
       </div>
     </div>
@@ -209,6 +209,6 @@ const navText = {
     </div>
   </form>
 </dialog>
-<dialog id="desktop-view" aria-label={tr('해커 데스크톱', 'Hacker desktop')}>
-  <iframe title={tr('해커 데스크톱', 'Hacker desktop')}></iframe>
+<dialog id="desktop-view" aria-label="Pixel Desktop">
+  <iframe title="Pixel Desktop"></iframe>
 </dialog>
