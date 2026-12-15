@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import { data, groups, localize } from '../src/data.mjs'
+
+const urls = [data.profile.website, ...Object.values(data.profile.social)]
+for (const url of urls) assert.equal(new URL(url).protocol, 'https:', url)
+assert.ok(existsSync(data.profile.photo), 'Missing profile image')
+for (const path of ['index.html', 'en/index.html', 'resume-ko.html', 'cv-en.html']) {
+  assert.ok(readFileSync(path).equals(readFileSync('dist/' + path)), 'Stale local page: ' + path)
+}
+for (const lang of ['ko', 'en']) {
+  const { rows } = localize(lang)
+  for (const section of groups) {
+    const ids = rows[section].map((entry) => entry.id)
+    for (const entry of rows[section]) assert.ok(entry.title.trim() && entry.period, entry.id)
+    if (lang === 'ko')
+      assert.deepEqual(
+        ids,
+        data[section].map((entry) => entry.id),
+      )
+  }
+  const file = lang === 'ko' ? 'index.html' : 'en/index.html'
+  const html = readFileSync(file, 'utf8')
+  assert.ok(html.includes('lang="' + lang + '"'), file)
+  for (const id of [...groups, 'about', 'skill']) {
+    const visible = !rows[id] || rows[id].length > 0
+    assert.equal(html.includes('id="' + id + '"'), visible, file + ' ' + id)
+    assert.equal(html.includes('href="#' + id + '"'), visible, file + ' nav ' + id)
+  }
+  assert.equal((html.match(/<details class="project"/g) || []).length, rows.projects.length, file)
+  console.log(lang, groups.flatMap((s) => rows[s]).length, 'records')
+}

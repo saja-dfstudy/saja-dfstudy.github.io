@@ -1,2 +1,5 @@
-# 개인 포트폴리오 웹 페이지
-(템플릿 출처 : https://startbootstrap.com/theme/resume)
+# 강현우 · _SAJA
+
+디지털포렌식 분야의 연구, 프로젝트, 대외 활동을 정리한 [개인 포트폴리오](https://saja-dfstudy.github.io/)입니다.
+
+한국어와 영어로 볼 수 있으며, 국문 이력서와 영문 CV를 인쇄하거나 PDF로 저장할 수 있습니다.

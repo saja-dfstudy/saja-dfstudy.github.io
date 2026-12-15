@@ -1,0 +1,299 @@
+@page {
+  size: A4 portrait;
+  margin: 15mm;
+}
+.paper {
+  color: #111;
+  background: white;
+  font:
+    10pt/1.4 Pretendard,
+    Arial,
+    sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: 0;
+}
+.paper h1,
+.paper h2,
+.paper p,
+.paper ul {
+  margin: 0;
+}
+.paper h1 {
+  text-align: center;
+  font-size: 23pt;
+  letter-spacing: 0.2em;
+  margin-bottom: 6mm;
+}
+.paper h2 {
+  font-size: 12pt;
+  margin: 5mm 0 1.7mm;
+  break-after: avoid;
+}
+.paper table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 9.6pt;
+}
+.paper .publications h3 {
+  margin: 2.5mm 0 1mm;
+  font-size: 1em;
+  break-after: avoid;
+}
+body:not(.full) .paper .publications h3.extra + table {
+  display: none;
+}
+.paper th,
+.paper td {
+  border: 0.25mm solid #888;
+  padding: 1.55mm 2mm;
+}
+.paper th {
+  background: #f0f1f2;
+  font-weight: 600;
+}
+.paper .personal td:first-child {
+  padding: 0;
+  width: 30mm;
+}
+.personal img {
+  display: block;
+  width: 30mm;
+  height: 40mm;
+  object-fit: cover;
+}
+.paper .personal th {
+  width: 21mm;
+}
+.paper .records th:first-child {
+  width: 37mm;
+}
+.paper .records th:last-child {
+  width: 49mm;
+}
+.paper .records td:first-child:not([colspan]) {
+  text-align: center;
+  font-size: 9pt;
+}
+.paper .records td[colspan] {
+  padding: 1.6mm 3mm;
+}
+.paper ul {
+  padding-left: 4mm;
+}
+.paper tbody,
+.paper tr,
+.paper .entry,
+.paper .skills {
+  break-inside: avoid;
+}
+.paper .skills p {
+  margin-bottom: 1mm;
+}
+.paper a {
+  color: inherit;
+  text-decoration: none;
+}
+.paper.en {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 11pt;
+  line-height: 1.32;
+  word-break: normal;
+}
+.paper.en h1 {
+  font-weight: normal;
+  font-size: 26pt;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.paper.en header {
+  text-align: center;
+}
+.paper.en h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 10pt;
+  border-bottom: 1px solid #333;
+  padding-bottom: 1mm;
+}
+.paper.en .entry {
+  margin-bottom: 3mm;
+}
+.paper .line {
+  display: flex;
+  justify-content: space-between;
+  gap: 3mm;
+}
+.paper time {
+  font-size: 10pt;
+  white-space: nowrap;
+}
+.paper .org {
+  font-style: italic;
+  color: #404040;
+}
+body:not(.full) .paper :is(.extra, .extended),
+body:not(.full) .paper .projects li:nth-child(n + 4) {
+  display: none;
+}
+.paper.ko h2 {
+  margin-block: 4mm 1.4mm;
+}
+body.full .ko .records :is(th, td) {
+  padding-block: 1.3mm;
+}
+body:not(.full) .ko .records :is(th, td) {
+  padding: 1mm 1.6mm;
+  line-height: 1.25;
+}
+body:not(.full) .ko .projects li:nth-child(n + 3) {
+  display: none;
+}
+body:not(.full) .paper.en {
+  font-size: 10pt;
+  line-height: 1.2;
+}
+body:not(.full) .en .entry {
+  margin-bottom: 1mm;
+}
+body:not(.full) .en .training li:nth-child(n + 2) {
+  display: none;
+}
+body:not(.full) .en .certification .entry {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3mm;
+}
+body:not(.full) .en .certification .line {
+  flex: 1;
+}
+body:not(.full) .en .certification .org {
+  order: -1;
+  width: 22mm;
+}
+body:not(.full) .en h2 {
+  margin-top: 3mm;
+}
+body:not(.full) .paper-section:not(:has(tbody:not(.extra), .entry:not(.extra))):not(.skills) {
+  display: none;
+}
+@media screen {
+  .site .paper {
+    display: none;
+  }
+  .print-view {
+    background: #e6e7e9;
+    color: #20242a;
+    min-height: 100vh;
+  }
+  .print-view .paper {
+    max-width: 210mm;
+    padding: 15mm;
+    margin: 24px auto;
+    box-shadow: 0 2px 20px #0001;
+  }
+  .print-view:not(.full) .page-two {
+    margin-top: 18mm;
+    border-top: 1px dashed #bbb;
+    padding-top: 9mm;
+  }
+  .printbar {
+    display: flex;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 14px;
+    font-size: 15px;
+  }
+  .printbar select,
+  .printbar button {
+    font: inherit;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    padding: 8px 12px;
+    color: #17191d;
+    background: white;
+  }
+  .printbar button {
+    background: #202329;
+    color: white;
+    border-color: #202329;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  @media (max-width: 760px) {
+    .print-view .paper {
+      padding: 5vw;
+      font-size: 2.25vw;
+    }
+    .print-view .paper table,
+    .print-view .paper time,
+    .print-view .paper .records td:first-child:not([colspan]) {
+      font-size: 2vw;
+    }
+    .paper .records th:first-child {
+      width: 21%;
+    }
+    .paper .records th:last-child {
+      width: 26%;
+    }
+    .paper .personal td:first-child {
+      width: 17%;
+    }
+    .paper .personal th {
+      width: 12%;
+    }
+    .personal img {
+      width: 100%;
+      height: auto;
+    }
+    .paper td,
+    .paper th {
+      padding: 1vw;
+    }
+    .paper h1,
+    .paper.en h1 {
+      font-size: 5vw;
+    }
+    .paper h2,
+    .paper.en h2 {
+      font-size: 3vw;
+    }
+    .printbar {
+      gap: 6px;
+      font-size: 13px;
+      padding: 10px;
+    }
+    .printbar select,
+    .printbar button {
+      padding: 7px;
+    }
+  }
+}
+@media print {
+  html,
+  body {
+    background: white !important;
+    color: black !important;
+    color-scheme: light !important;
+    margin: 0;
+    padding: 0;
+  }
+  .web,
+  .printbar,
+  dialog,
+  dialog::backdrop {
+    display: none !important;
+  }
+  body:not(.full) .paper.ko .page-two {
+    break-before: page;
+  }
+}

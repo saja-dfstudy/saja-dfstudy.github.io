@@ -1,0 +1,80 @@
+---
+import { data, content } from '../data.mjs'
+import Paper from '../Paper.astro'
+import Web from '../Web.astro'
+import Icon from '../Icon.astro'
+import ui from '../ui.js?raw'
+import css from '../web.css?raw'
+import paperCss from '../print.css?raw'
+export function getStaticPaths() {
+  return [
+    { params: { slug: undefined }, props: { lang: 'ko' } },
+    { params: { slug: 'en' }, props: { lang: 'en' } },
+    { params: { slug: 'resume-ko' }, props: { lang: 'ko', print: true } },
+    { params: { slug: 'cv-en' }, props: { lang: 'en', print: true } },
+  ]
+}
+const { lang, print } = Astro.props
+const ko = lang === 'ko'
+const title = content[lang].about.title + ' · ' + (print ? (ko ? '이력서' : 'CV') : 'Digital Forensics')
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    {!ko && !print && <base href="../" />}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={content[lang].about.points[0]} />
+    {!print && (
+      <>
+        <link rel="alternate" hreflang="ko" href={data.profile.website} />
+        <link rel="alternate" hreflang="en" href={data.profile.website + 'en/'} />
+      </>
+    )}
+    {print && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="assets/img/favicon.jpg" />
+    {!print && <script is:inline>
+      try {
+        if (
+          location.pathname === '/' &&
+          !location.hash &&
+          !location.search &&
+          localStorage.getItem('saja-lang') === 'en'
+        ) {
+          location.replace('/en/')
+        }
+        const themeParam = new URLSearchParams(location.search).get('theme')
+        document.documentElement.dataset.theme =
+          themeParam ||
+          localStorage.getItem('saja-theme') ||
+          (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')
+      } catch {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>}
+    <style is:inline set:html={css + paperCss} />
+  </head>
+  <body class={print ? 'print-view' : 'site'}>
+    {print ? (
+      <div class="printbar">
+        <a id="printlang" href={ko ? 'cv-en.html' : 'resume-ko.html'}>
+          {ko ? 'English CV' : '국문 이력서'}
+        </a>
+        <select id="range" aria-label={ko ? '출력 범위' : 'Content'}>
+          <option value="summary">{ko ? '요약본' : 'Summary'}</option>
+          <option value="full">{ko ? '전체본' : 'Full'}</option>
+        </select>
+        <button id="printNow">
+          <Icon name="printer" />
+          {ko ? '인쇄 / PDF' : 'Print / PDF'}
+        </button>
+      </div>
+    ) : (
+      <Web {lang} />
+    )}
+    <Paper {lang} />
+    <script is:inline set:html={ui} />
+  </body>
+</html>

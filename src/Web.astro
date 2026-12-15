@@ -1,0 +1,196 @@
+---
+import { data, content, localize } from './data.mjs'
+import Icon from './Icon.astro'
+import Project from './Project.astro'
+import Skills from './Skills.astro'
+import { faInstagram, faNotion, faDiscord } from '@fortawesome/free-brands-svg-icons'
+const brands = { Notion: faNotion, Instagram: faInstagram, Discord: faDiscord }
+const { lang } = Astro.props
+const ko = lang === 'ko'
+const tr = (a, b) => (ko ? a : b)
+const { rows, label, about, skill, publications } = localize(lang)
+const p = data.profile
+const order = [
+  'education',
+  'publications',
+  'research',
+  'projects',
+  'challenges',
+  'activity',
+  'award',
+  'training',
+  'certification',
+].filter((key) => rows[key].length)
+const altLang = ko ? 'en/' : './'
+const navText = {
+  publications: tr('논문·발표', 'Publications & Presentations'),
+  research: tr('참여 연구 과제', 'Research'),
+  challenges: tr('문제 출제', 'Challenges'),
+  certification: tr('자격증', 'Certificates'),
+  skill: tr('기술', 'Skills'),
+  training: tr('교육', 'Training'),
+  award: tr('수상', 'Awards'),
+}
+---
+
+<div class="web" id="page-top">
+  <header class="top">
+    <div class="bar">
+      <a class="brand" href="#about">
+        {p.alias}
+      </a>
+      <nav id="links">
+        {['about', 'skill', ...order].map((key) => (
+          <a href={'#' + key}>{navText[key] || label[key]}</a>
+        ))}
+      </nav>
+      <div class="actions">
+        <a class="language" href={altLang} aria-label={tr('Switch to English', '한국어로 전환')}>
+          <span class:list={{ active: ko }}>KO</span>
+          <i>/</i>
+          <span class:list={{ active: !ko }}>EN</span>
+        </a>
+        <button id="theme" aria-label={tr('다크 모드', 'Dark mode')}>
+          <Icon name="moon" />
+          <Icon name="sun" />
+        </button>
+        <button id="print" aria-label={tr('이력서 출력', 'Print résumé')}>
+          <Icon name="printer" />
+        </button>
+        <button id="menu" aria-controls="links" aria-expanded="false" aria-label={tr('메뉴', 'Menu')}>
+          <Icon name="menu" />
+          <Icon name="x" />
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="profile">
+      <section id="about" class="hero">
+        <div class="identity">
+          <img class="photo" src={p.photo} alt={about.title} />
+          <div>
+            <h1>
+              {about.title} <small>{content[ko ? 'en' : 'ko'].about.title}</small>
+            </h1>
+            <div class="discipline">
+              Digital Forensics <span>·</span> {rows.education[0]?.title}
+            </div>
+          </div>
+        </div>
+        <div class="bio">{about.points[0]}</div>
+        <div class="contact">
+          <a href={'mailto:' + p.email}>
+            <Icon name="mail" />
+            {p.email}
+          </a>
+          {Object.entries(p.social).map(([name, url]) => {
+            const icon = brands[name]?.icon
+            return (
+              <a href={url} target="_blank" rel="noopener">
+                {icon ? (
+                  <svg aria-hidden="true" viewBox={'0 0 ' + icon[0] + ' ' + icon[1]} fill="currentColor">
+                    <path d={icon[4]} />
+                  </svg>
+                ) : (
+                  <Icon name="arrow-up-right" />
+                )}
+                {name}
+              </a>
+            )
+          })}
+        </div>
+        <div class="profile-info">
+          {about.points.slice(1).map((point) => (
+            <p>{point}</p>
+          ))}
+          <p>
+            {about.sub} · {p.birth}
+            <br />
+            {p.phone}
+          </p>
+        </div>
+      </section>
+      <section id="skill">
+        <h2>{label.skill}</h2>
+        <Skills {lang} {skill} />
+      </section>
+    </div>
+    <div class="history">
+      {order.map((key) => (
+        <section id={key}>
+          <h2>{label[key]}</h2>
+          <div class="records">
+            {key === 'publications'
+              ? publications.map((group) => (
+                  <div class="publication-group">
+                    <h3>{group.title}</h3>
+                    {group.items.map((item) => (
+                      <div class="row">
+                        <div class="desc">
+                          <h4>{item.url ? <a href={item.url}>{item.title} ↗</a> : item.title}</h4>
+                          <span>{item.sub}</span>
+                          {item.webHtml && <div class="detail" set:html={item.webHtml} />}
+                        </div>
+                        <time>{item.period}</time>
+                      </div>
+                    ))}
+                  </div>
+                ))
+              : key === 'projects'
+                ? rows.projects.map((item) => <Project {item} {lang} />)
+                : rows[key].map((item) => (
+                    <div class="row">
+                      {key === 'award' && (
+                        <span class:list={['prize', { gold: item.highlight }]}>
+                          <Icon name={item.type === 'competition' ? 'award' : 'trophy'} />
+                        </span>
+                      )}
+                      <div class="desc">
+                        <h3>{item.url ? <a href={item.url}>{item.title} ↗</a> : item.title}</h3>
+                        {item.sub && <span>{item.sub}</span>}
+                        {item.webHtml && <div class="detail" set:html={item.webHtml} />}
+                      </div>
+                      <time>{item.period}</time>
+                    </div>
+                  ))}
+          </div>
+        </section>
+      ))}
+      <footer>
+        <a href="#about">{tr('맨 위로', 'Back to top')} ↑</a>
+        <a href={'mailto:' + p.email}>{p.email}</a>
+      </footer>
+    </div>
+  </main>
+</div>
+<dialog aria-labelledby="dialog-title">
+  <form>
+    <h2 id="dialog-title">{tr('이력서 출력', 'Print résumé')}</h2>
+    <fieldset>
+      <legend>{tr('출력 양식', 'Document')}</legend>
+      <label>
+        <input type="radio" name="document" value="resume-ko" checked={ko} /> 국문 이력서
+      </label>
+      <label>
+        <input type="radio" name="document" value="cv-en" checked={!ko} /> English CV
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>{tr('출력 범위', 'Content')}</legend>
+      <label>
+        <input type="radio" name="range" value="summary" checked /> {tr('요약본', 'Summary')}
+      </label>
+      <label>
+        <input type="radio" name="range" value="full" /> {tr('전체본', 'Full')}
+      </label>
+    </fieldset>
+    <div class="buttons">
+      <button type="button" id="cancel">
+        {tr('취소', 'Cancel')}
+      </button>
+      <button value="preview">{tr('미리보기', 'Preview')}</button>
+      <button value="print">{tr('인쇄 / PDF', 'Print / PDF')}</button>
+    </div>
+  </form>
+</dialog>

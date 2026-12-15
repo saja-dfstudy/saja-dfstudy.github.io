@@ -1,0 +1,6 @@
+---
+import { icons } from './data.mjs'
+const { name } = Astro.props
+---
+
+<Fragment set:html={icons[name]} />

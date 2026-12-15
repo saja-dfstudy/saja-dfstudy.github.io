@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro'
+const { item, lang } = Astro.props
+---
+
+<details class="project">
+  <summary>
+    <div class="row">
+      <div class="desc">
+        <h3>{item.title}</h3>
+        <span>{item.sub}</span>
+      </div>
+      <time>{item.period}</time>
+      <Icon name="plus" />
+    </div>
+  </summary>
+  <div class="detail">
+    <Fragment set:html={item.html} />
+    {item.url && <a href={item.url}>{lang === 'ko' ? '프로젝트 링크' : 'Project link'} ↗</a>}
+  </div>
+</details>

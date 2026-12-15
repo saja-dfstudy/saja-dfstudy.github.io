@@ -1,0 +1,149 @@
+---
+import { data, content, localize } from './data.mjs'
+const { lang } = Astro.props
+const ko = lang === 'ko'
+const { rows, about, skill, label, publications } = localize(lang)
+const p = data.profile
+const columns = {
+  education: ['학교명', '학위 및 전공'],
+  training: ['교육과정', '기관'],
+  activity: ['활동명', '기관'],
+  certification: ['자격명', '발급 기관'],
+  award: ['수상명', '주관 기관'],
+  publications: ['논문 및 발표 제목', '학술지·학술대회'],
+  research: ['연구 과제명', '주관 기관'],
+  projects: ['프로젝트', '소속 및 구분'],
+  challenges: ['문제명', '대회·플랫폼 및 카테고리'],
+}
+const order = (
+  ko
+    ? [
+        'education',
+        'certification',
+        'training',
+        'activity',
+        'award',
+        'publications',
+        'research',
+        'projects',
+        'challenges',
+      ]
+    : [
+        'education',
+        'publications',
+        'research',
+        'projects',
+        'challenges',
+        'activity',
+        'award',
+        'training',
+        'certification',
+      ]
+).filter((key) => rows[key].length)
+---
+
+<article class={'paper ' + lang}>
+  {ko ? (
+    <>
+      <h1>이 력 서</h1>
+      <table class="personal">
+        <tbody>
+          <tr>
+            <td rowspan="4">
+              <img src={p.photo} alt={about.title} />
+            </td>
+            <th>성명</th>
+            <td>{about.title}</td>
+            <th>영문명</th>
+            <td>{content.en.about.title}</td>
+          </tr>
+          <tr>
+            <th>생년월일</th>
+            <td>{p.birth}</td>
+            <th>연락처</th>
+            <td>{p.phone}</td>
+          </tr>
+          <tr>
+            <th>이메일</th>
+            <td colspan="3">{p.email}</td>
+          </tr>
+          <tr>
+            <th>주소</th>
+            <td colspan="3">{about.sub}</td>
+          </tr>
+        </tbody>
+      </table>
+    </>
+  ) : (
+    <header>
+      <h1>{about.title}</h1>
+      <p>
+        {about.sub} &nbsp; · &nbsp; <a href={'mailto:' + p.email}>{p.email}</a> &nbsp; · &nbsp;{' '}
+        <a href={p.website}>{new URL(p.website).host}</a>
+      </p>
+    </header>
+  )}
+  {order.map((key) => (
+    <section class:list={['paper-section', key, { 'page-two': key === 'award' }]}>
+      <h2>{label[key]}</h2>
+      {(key === 'publications' ? publications : [{ title: '', items: rows[key] }]).map((group) => (
+        <>
+          {group.title && (
+            <h3 class:list={{ extra: !group.items.some((item) => item.summary) }}>{group.title}</h3>
+          )}
+          {ko ? (
+            <table class="records">
+              <thead>
+                <tr>
+                  <th>{key === 'award' ? '수상일' : key === 'publications' ? '게재·발표일' : '기간'}</th>
+                  {columns[key].map((c) => (
+                    <th>{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              {group.items.map((x) => (
+                <tbody class:list={{ extra: !x.summary }}>
+                  <tr>
+                    <td>{x.period}</td>
+                    <td>
+                      <strong>{x.url ? <a href={x.url}>{x.title}</a> : x.title}</strong>
+                    </td>
+                    <td>{x.sub}</td>
+                  </tr>
+                  {x.html && (
+                    <tr class:list={{ extended: ['activity', 'training'].includes(key) }}>
+                      <td colspan="3" set:html={x.html} />
+                    </tr>
+                  )}
+                </tbody>
+              ))}
+            </table>
+          ) : (
+            group.items.map((x) => (
+              <div class:list={['entry', { extra: !x.summary }]}>
+                <div class="line">
+                  <strong>{x.url ? <a href={x.url}>{x.title}</a> : x.title}</strong>
+                  <time>{x.period}</time>
+                </div>
+                {x.sub && <div class="org">{x.sub}</div>}
+                <div set:html={x.html} />
+              </div>
+            ))
+          )}
+        </>
+      ))}
+    </section>
+  ))}
+  <section class="paper-section skills">
+    <h2>{label.skill}</h2>
+    <p>
+      <strong>{ko ? '프로그래밍' : 'Languages'}</strong> &nbsp; {data.languages.join(', ')}
+    </p>
+    <p>
+      <strong>{ko ? '분석 도구' : 'Tools'}</strong> &nbsp; {data.tools.join(', ')}
+    </p>
+    <p>
+      <strong>{skill.title}</strong> &nbsp; {skill.points.join(' · ')}
+    </p>
+  </section>
+</article>

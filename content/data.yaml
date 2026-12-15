@@ -1,0 +1,14 @@
+profile:
+  alias: _SAJA
+  email: saja.dfstudy@gmail.com
+  phone: "010-****-7734"
+  birth: "2001.07.11"
+  photo: assets/img/profile.jpg
+  website: https://saja-dfstudy.github.io/
+  social:
+    Notion: https://saja-dfstudy.notion.site/
+    Instagram: https://www.instagram.com/khw____01
+    Discord: https://discord.com/users/322370334273830913
+
+languages: [Python, C, JavaScript]
+tools: [AXIOM, EnCase, X-way Forensics, MD-NEXT, MD-RED4, Autopsy, FTK Imager]
