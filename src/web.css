@@ -139,17 +139,17 @@ nav a[aria-current] {
   color: var(--accent);
   font-weight: 700;
 }
-html[lang='en'] .bar:has(a[href$='#publications']) {
-  gap: 10px;
-}
-html[lang='en'] nav:has(a[href$='#publications']) {
-  font-size: 13px;
-  gap: 12px;
-}
 @media (min-width: 1201px) {
-  html[lang='en'] nav:has(a[href$='#patents']) {
-    font-size: 13px;
-    gap: 9px;
+  html[lang='en'] .bar {
+    gap: 16px;
+  }
+  html[lang='en'] nav {
+    gap: 16px;
+  }
+  nav a[aria-current] {
+    font-weight: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
 .actions {
@@ -528,12 +528,91 @@ input {
   .bar {
     gap: 10px;
   }
+}
+@media (min-width: 741px) and (max-width: 1200px) and (hover: hover) and (pointer: fine) {
   nav {
-    gap: 14px;
-    font-size: 13px;
+    gap: 0;
   }
+  nav a {
+    display: grid;
+    place-items: center;
+    position: relative;
+    width: min(5vw, 46px);
+    height: 46px;
+    border-radius: 50%;
+  }
+  nav a::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.5;
+    transform: scale(var(--dot, 1));
+  }
+  nav a:has(+ a + a:is(:hover, :focus-visible)),
+  nav a:is(:hover, :focus-visible) + a + a {
+    --dot: 1.2;
+  }
+  nav a:has(+ a:is(:hover, :focus-visible)),
+  nav a:is(:hover, :focus-visible) + a {
+    --dot: 1.5;
+  }
+  nav a:is(:hover, :focus-visible) {
+    --dot: 2;
+    color: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    nav a span,
+    nav a::before {
+      transition: transform 140ms ease-out, opacity 140ms ease-out;
+    }
+  }
+  nav a[aria-current]::before {
+    outline: 1px solid;
+    outline-offset: 3px;
+  }
+  nav a:is(:hover, :focus-visible, [aria-current])::before {
+    opacity: 1;
+  }
+  nav a span {
+    pointer-events: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translate(-50%, -4px);
+    opacity: 0;
+    white-space: nowrap;
+    color: var(--bg);
+    background: var(--ink);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-weight: 550;
+  }
+  nav a:is(:hover, :focus-visible) span {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+@media (max-width: 740px), (max-width: 1200px) and (hover: none), (max-width: 1200px) and (not (pointer: fine)) {
   #menu {
     display: grid;
+  }
+  .actions button {
+    width: clamp(40px, 12vw, 44px);
+    height: 44px;
+  }
+  .language {
+    min-height: 44px;
+    margin-right: 4px;
+  }
+  .bar :is(a, button) {
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bar :is(a, button):active,
+  #menu[aria-expanded='true'] {
+    background: var(--hint);
+    color: var(--accent);
   }
   nav {
     display: none;
@@ -542,20 +621,35 @@ input {
     left: 0;
     width: 100%;
     background: var(--bg);
-    padding: 16px 5% 24px;
+    padding: 8px 5% 16px;
     border-bottom: 1px solid var(--line);
-    grid-template-columns: 1fr 1fr;
+    box-shadow: 0 8px 16px rgb(0 0 0 / 6%);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     font-size: 16px;
+    gap: 4px 12px;
+  }
+  html[lang='en'] nav {
+    grid-template-columns: 1fr minmax(0, max-content);
+  }
+  @media (min-width: 741px) {
+    nav {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    html[lang='en'] nav {
+      grid-template-columns: 1fr max-content repeat(3, 1fr);
+    }
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 6px;
   }
   nav.open {
     display: grid;
-  }
-  nav a {
-    padding: 5px 0;
-  }
-  nav.open {
     max-height: calc(100dvh - 72px);
     overflow: auto;
+    overscroll-behavior: contain;
   }
 }
 @media (max-width: 960px) {

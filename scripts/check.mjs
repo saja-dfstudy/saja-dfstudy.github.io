@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
-import { data, groups, isPatentDraft, localize, validPeriod } from '../src/data.mjs'
+import { data, groups, isPatentDraft, localize, validPeriod, webOrder } from '../src/data.mjs'
 
 assert.ok(validPeriod('2026-09'))
 assert.ok(validPeriod('2026-09-16'))
@@ -33,10 +33,16 @@ for (const lang of ['ko', 'en']) {
   const file = lang === 'ko' ? 'index.html' : 'en/index.html'
   const html = readFileSync(file, 'utf8')
   assert.ok(html.includes('lang="' + lang + '"'), file)
+  const nav = html.match(/<nav id="links">([\s\S]*?)<\/nav>/)?.[1]
+  assert.ok(nav, file + ' missing navigation')
+  assert.deepEqual(
+    [...nav.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]),
+    webOrder.filter((key) => rows[key].length),
+    file + ' navigation',
+  )
   for (const id of [...groups, 'about', 'skill']) {
     const visible = !rows[id] || rows[id].length > 0
     assert.equal(html.includes('id="' + id + '"'), visible, file + ' ' + id)
-    assert.equal(html.includes('href="#' + id + '"'), visible, file + ' nav ' + id)
   }
   assert.equal((html.match(/<details class="project"/g) || []).length, rows.projects.length, file)
   console.log(lang, groups.flatMap((s) => rows[s]).length, 'records')

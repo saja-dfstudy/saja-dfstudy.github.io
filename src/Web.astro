@@ -13,11 +13,10 @@ const p = data.profile
 const order = webOrder.filter((key) => rows[key].length)
 const altLang = ko ? 'en/' : './'
 const navText = {
-  publications: tr('논문·발표', 'Publications & Presentations'),
+  publications: tr('논문·발표', 'Papers & Presentations'),
   research: tr('참여 연구 과제', 'Research'),
   challenges: tr('문제 출제', 'Challenges'),
-  certification: tr('자격증', 'Certificates'),
-  skill: tr('기술', 'Skills'),
+  certification: tr('자격증', 'Certs'),
   training: tr('교육', 'Training'),
   award: tr('수상', 'Awards'),
 }
@@ -31,8 +30,8 @@ const navText = {
         {p.alias}
       </a>
       <nav id="links">
-        {['about', 'skill', ...order].map((key) => (
-          <a href={'#' + key}>{navText[key] || label[key]}</a>
+        {order.map((key) => (
+          <a href={'#' + key}><span>{navText[key] || label[key]}</span></a>
         ))}
       </nav>
       <div class="actions">

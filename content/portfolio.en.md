@@ -278,7 +278,7 @@ Journal or conference
 
 ### patent-1
 
-**VISUAL RESTORATION DEVICE AND METHOD FOR DAMAGED COMPRESSED IMAGE FILES**
+**Visual Restoration Device and Method for Damaged Compressed Image Files**
 
 South Korea
 
