@@ -296,11 +296,17 @@ Lead institution
 - Research contribution
 -->
 
+### cybersecurity-fm
+
+**Developing a Specialized AI Foundation Model for Cybersecurity**
+
+Ministry of Science and ICT · National IT Industry Promotion Agency (NIPA) · LG CNS
+
 ### ai-forensic
 
 **Developing Forensic Techniques for On-Device AI Models**
 
-Korea Institute of Police Technology (KIPoT)
+Korean National Police Agency and Ministry of Science and ICT · Korea Institute of Police Technology (KIPoT)
 
 ### df-echo
 

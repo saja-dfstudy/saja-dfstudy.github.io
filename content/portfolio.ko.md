@@ -464,6 +464,19 @@ summary: true
 
 ## 참여 연구 과제
 
+### cybersecurity-fm
+
+```yaml
+start: "2026-04"
+end: "present"
+summary: true
+# url: https://example.com/research
+```
+
+**특화 인공지능 파운데이션 모델 개발(사이버보안분야) 사업**
+
+과학기술정보통신부 정보통신산업진흥원, LG CNS
+
 ### ai-forensic
 
 ```yaml
@@ -475,7 +488,7 @@ summary: true
 
 **온디바이스 인공지능 모델 대상 포렌식 기술개발**
 
-재단법인 과학치안진흥센터
+경찰청&과학기술정보통신부 (과학치안진흥센터)
 
 <!-- - --> 
 <!-- - 관련 성과 [학술지 논문](https://example.com/article) -->
