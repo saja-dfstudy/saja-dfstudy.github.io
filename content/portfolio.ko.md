@@ -467,7 +467,7 @@ summary: true
 ### cybersecurity-fm
 
 ```yaml
-start: "2026-04"
+start: "2026-09"
 end: "present"
 summary: true
 # url: https://example.com/research
